@@ -2,13 +2,17 @@
 
 namespace SloukaPetr\Moneta\Tests;
 
+use SloukaPetr\Bank\BankServiceProvider;
 use SloukaPetr\Moneta\MonetaServiceProvider;
 
 class TestCase extends \Orchestra\Testbench\TestCase
 {
     protected function getPackageProviders($app): array
     {
-        return [MonetaServiceProvider::class];
+        return [
+            BankServiceProvider::class,
+            MonetaServiceProvider::class,
+        ];
     }
 
     protected function getEnvironmentSetUp($app): void

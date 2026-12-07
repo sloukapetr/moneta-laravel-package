@@ -19,4 +19,7 @@ return [
     'retry' => 3,
     'retry_sleep' => 100,
     'retry_max_sleep' => 5000,
+    'bank' => [
+        'payment_mode' => env('MONETA_PAYMENT_MODE', 'batch'),
+    ],
 ];

@@ -6,6 +6,25 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Added
+
+- `moneta` driver for `sloukapetr/bank-core-laravel-package`. `Bank::source('moneta')`, `balances()`, `accounts()`, `payments()` and `paymentStatus()` read movements, balances and accounts, and prepare a batch for signature in Internet Banking. Capabilities: Transactions, Balances, Accounts, Payments, PaymentStatus.
+- Config `moneta.bank.payment_mode` (`MONETA_PAYMENT_MODE`): `batch` (default) or `onebyone`.
+- `RateLimitException::$retryAfterSeconds` from the `Retry-After` header, when the bank sends one.
+
+### Upgrade Notes
+
+Prepared for 2.0.0. The version tag is not part of this change.
+
+- PHP 8.2 and Laravel 11 and 12 are no longer supported. The package requires PHP ^8.3 and Laravel 13 (`illuminate/*` ^13, `orchestra/testbench` ^11).
+- New dependency: `sloukapetr/bank-core-laravel-package`. `^1.0` does not resolve the local `1.0.x-dev` alias while this package stays `minimum-stability: stable`, so the constraint is `dev-main` until bank-core 1.0.0 is on Packagist. The `moneta` driver is registered from `MonetaServiceProvider`.
+- Driver name: `moneta`. It can list transactions, balances and accounts, submit a payment batch for signature, and read that batch status. It does not implement statement downloads; those stay on `Moneta::statements()`.
+- Pass `credentials['token']`, or `meta['profile']` / `credentials['profile']`. There is no silent fallback to `MONETA_API_TOKEN`.
+- Bank-core amounts are signed minor units. `DBIT` is negative. `TransactionData::$amount`, `BalanceData::$value` and the absolute `amountMinor` on the Moneta DTOs are unchanged.
+- `moneta.bank.payment_mode` chooses one mode for the whole batch. Express and instant payments are rejected before the API call. More than 200 payments are rejected the same way.
+- A movement without `entryReference` has `externalId` null. A movement with an invalid amount is skipped (`invalid_amount`) instead of aborting the batch.
+- The next transaction cursor `from` is today minus 3 days, so the following sync overlaps.
+
 ## [1.4.0] - 2026-11-14
 
 ### Added

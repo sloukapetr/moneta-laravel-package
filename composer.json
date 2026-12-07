@@ -16,15 +16,26 @@
         "issues": "https://github.com/sloukapetr/moneta-laravel-package/issues",
         "source": "https://github.com/sloukapetr/moneta-laravel-package"
     },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../bank-core-laravel-package",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
     "require": {
-        "php": "^8.2",
-        "illuminate/events": "^11.0|^12.0|^13.0",
-        "illuminate/http": "^11.0|^12.0|^13.0",
-        "illuminate/routing": "^11.0|^12.0|^13.0",
-        "illuminate/support": "^11.0|^12.0|^13.0"
+        "php": "^8.3",
+        "illuminate/events": "^13.0",
+        "illuminate/http": "^13.0",
+        "illuminate/routing": "^13.0",
+        "illuminate/support": "^13.0",
+        "sloukapetr/bank-core-laravel-package": "dev-main"
     },
     "require-dev": {
-        "orchestra/testbench": "^9.0|^10.0|^11.0"
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^11.0"
     },
     "autoload": {
         "psr-4": {

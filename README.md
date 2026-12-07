@@ -42,6 +42,9 @@ MONETA_SANDBOX=true
 
 # Named connection. `default` uses the flat keys above.
 MONETA_PROFILE=default
+
+# bank-core payment batch mode: batch (default) or onebyone
+MONETA_PAYMENT_MODE=batch
 ```
 
 If `MONETA_OAUTH_SCOPE` is empty, the package uses `vip_sandbox` automatically when `MONETA_SANDBOX=true`.
@@ -70,6 +73,9 @@ return [
     'retry' => 3,
     'retry_sleep' => 100,
     'retry_max_sleep' => 5000,
+    'bank' => [
+        'payment_mode' => env('MONETA_PAYMENT_MODE', 'batch'),
+    ],
 ];
 ```
 
@@ -248,6 +254,64 @@ Moneta::payments()->batchStatus($batchId);
 ```
 
 Amounts are integer haléře. `150050` is sent as the JSON number `1500.50`. The account is an IBAN or a Czech BBAN (`[prefix-]number/bank`).
+
+## Použití s bank-core-laravel-package
+
+The package registers a `moneta` driver on `SloukaPetr\Bank\Facades\Bank`. It implements transactions, balances, accounts, payments and payment status. Official statements stay on `Moneta::statements()` because Moneta selects them by month and statement id.
+
+Requires PHP 8.3+, Laravel 13 and `sloukapetr/bank-core-laravel-package`. The constraint is `dev-main` until 1.0.0 is published; then it can move to `^1.0`.
+
+```php
+use SloukaPetr\Bank\Data\AccountRef;
+use SloukaPetr\Bank\Data\Credentials;
+use SloukaPetr\Bank\Data\Cursor;
+use SloukaPetr\Bank\Facades\Bank;
+
+$account = new AccountRef(
+    accountNumber: '123456789',
+    bankCode: '0600',
+    iban: null,
+    credentials: Credentials::of(['token' => $token]),
+    meta: ['account_id' => $accountId],
+);
+
+$verified = Bank::source('moneta')->verify($account);
+$balance = Bank::balances('moneta')->balance($verified);
+$batch = Bank::source('moneta')->fetch($verified, Cursor::startingFrom($from));
+$accounts = Bank::accounts('moneta')->accounts(Credentials::of(['profile' => 'firma']));
+```
+
+`credentials['token']` calls `Moneta::withToken()`. Otherwise `meta['profile']` or `credentials['profile']` calls `Moneta::profile()`. Without either, the driver throws `MissingCredentials`. `verify()` fills the account number, bank code, IBAN, currency, `meta['account_id']` and `meta['token_expires_at']` (ISO-8601 from `introspect()`). HTTP 403 on introspect leaves the expiration key out. A token that cannot see the account throws `AuthenticationFailed`.
+
+Amounts on `SloukaPetr\Bank\Data\Transaction` and `Balance` are signed minor units (`DBIT` is negative). The next cursor `from` is today minus 3 days. The existing Moneta DTOs are unchanged: `TransactionData::$amount` and `BalanceData::$value` stay, and `amountMinor` on those DTOs stays the absolute value.
+
+Payments are still only prepared for a signature in Internet Banking:
+
+```php
+use SloukaPetr\Bank\Data\Payments\PaymentBatch;
+use SloukaPetr\Bank\Data\Payments\PaymentOrder;
+use SloukaPetr\Bank\Enums\PaymentType;
+
+$submission = Bank::payments('moneta')->submit(new PaymentBatch($verified, [
+    new PaymentOrder(
+        type: PaymentType::Domestic,
+        amountMinor: 150050,
+        currency: 'CZK',
+        requestedOn: $date,
+        counterAccountNumber: '19-2000145399',
+        counterBankCode: '0800',
+        variableSymbol: '2026001',
+        message: 'Faktura',
+        ownReference: 'INV-1',
+    ),
+]));
+
+Bank::paymentStatus('moneta')->paymentStatus($verified, $submission);
+```
+
+`moneta.bank.payment_mode` is `batch` (default) or `onebyone`. Express and instant priorities are rejected before the HTTP call. A batch accepts at most 200 payments. `ACTC` waits for a signature, `ACSP` is signed, `RJCT` is rejected.
+
+`Moneta::fake()` applies to `Bank::source('moneta')`, `balances()`, `accounts()`, `payments()` and `paymentStatus()`.
 
 ## Testing
 

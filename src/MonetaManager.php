@@ -31,9 +31,7 @@ class MonetaManager
 
     protected ?string $profile = null;
 
-    public function __construct(protected Repository $config)
-    {
-    }
+    public function __construct(protected Repository $config) {}
 
     public function withToken(string $token): static
     {
@@ -268,15 +266,18 @@ class MonetaManager
     protected function throwForStatus(Response $response): void
     {
         $payload = $response->json();
-        $payload = is_array($payload) ? $payload : [];
+        $payload = is_array($payload) ? $this->redactMixed($payload) : [];
         $status = $response->status();
-        $message = $payload['errors'][0]['message']
+        $message = $this->redactString((string) ($payload['errors'][0]['message']
             ?? $payload['error_description']
             ?? $payload['message']
-            ?? 'Moneta API request failed.';
+            ?? 'Moneta API request failed.'));
         $errorCode = $payload['errors'][0]['error'] ?? ($payload['error'] ?? null);
+        $errorCode = is_string($errorCode) ? $this->redactString($errorCode) : $errorCode;
         $scope = $payload['errors'][0]['scope'] ?? null;
+        $scope = is_string($scope) ? $this->redactString($scope) : $scope;
         $parameters = $payload['errors'][0]['parameters'] ?? [];
+        $parameters = is_array($parameters) ? $this->redactMixed($parameters) : $parameters;
 
         if ($status === 401 && $errorCode === 'NARR') {
             throw new TwoFactorRequiredException($message, $status, $errorCode, $scope, is_array($parameters) ? $parameters : [], $payload);
@@ -295,10 +296,26 @@ class MonetaManager
         }
 
         if ($status === 429) {
-            throw new RateLimitException($message, $status, $errorCode, $scope, $parameters, $payload);
+            throw new RateLimitException($message, $status, $errorCode, $scope, $parameters, $payload, retryAfterSeconds: $this->retryAfterSeconds($response));
         }
 
         throw new ApiException($message, $status, $errorCode, $scope, is_array($parameters) ? $parameters : [], $payload);
+    }
+
+    /**
+     * Dumps must not reveal the bearer token.
+     *
+     * @return array{profile: ?string, headers: array<string, mixed>}
+     */
+    public function __debugInfo(): array
+    {
+        $headers = $this->defaultHeaders();
+        unset($headers['Authorization']);
+
+        return [
+            'profile' => $this->profile,
+            'headers' => $headers,
+        ];
     }
 
     protected function pendingRequest(bool $idempotent = false): PendingRequest
@@ -331,6 +348,86 @@ class MonetaManager
         $delay = $base * (2 ** $shift);
 
         return (int) min($cap, $delay);
+    }
+
+    protected function retryAfterSeconds(Response $response): ?int
+    {
+        $header = trim($response->header('Retry-After'));
+
+        if ($header === '') {
+            return null;
+        }
+
+        if (preg_match('/^\d+$/', $header) === 1) {
+            return (int) $header;
+        }
+
+        $date = \DateTimeImmutable::createFromFormat('!'.\DateTimeInterface::RFC7231, $header);
+
+        if ($date === false) {
+            return null;
+        }
+
+        return max(0, $date->getTimestamp() - time());
+    }
+
+    protected function redactString(string $value): string
+    {
+        $secrets = $this->secretValues();
+
+        if ($secrets === []) {
+            return $value;
+        }
+
+        return str_replace($secrets, '[redacted]', $value);
+    }
+
+    protected function redactMixed(mixed $value): mixed
+    {
+        if (is_string($value)) {
+            return $this->redactString($value);
+        }
+
+        if (! is_array($value)) {
+            return $value;
+        }
+
+        $redacted = [];
+
+        foreach ($value as $key => $item) {
+            $redactedKey = is_string($key) ? $this->redactString($key) : $key;
+            $redacted[$redactedKey] = $this->redactMixed($item);
+        }
+
+        return $redacted;
+    }
+
+    /**
+     * @return list<string>
+     */
+    protected function secretValues(): array
+    {
+        $secrets = [];
+        $authorization = $this->headers['Authorization'] ?? ($this->defaultHeaders()['Authorization'] ?? null);
+
+        if (is_string($authorization) && str_starts_with($authorization, 'Bearer ')) {
+            $token = substr($authorization, strlen('Bearer '));
+
+            if (strlen($token) >= 8) {
+                $secrets[] = $authorization;
+                $secrets[] = $token;
+            }
+        }
+
+        foreach (['api_token', 'client_secret'] as $key) {
+            $configured = $this->resolveConfig($key);
+
+            if (is_string($configured) && strlen($configured) >= 8) {
+                $secrets[] = $configured;
+            }
+        }
+
+        return array_values(array_unique($secrets));
     }
 
     protected function retryAfterMilliseconds(\Throwable $exception): ?int

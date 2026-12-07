@@ -15,12 +15,10 @@
 
 ## Compatibility
 
-- Laravel support target: 11, 12, 13.
-- PHP support target: 8.2, 8.3, 8.4, 8.5.
+- Laravel support target: 13.
+- PHP support target: 8.3, 8.4, 8.5. CI runs 8.3 and 8.5.
 - Verify package behavior against at least one supported Laravel app before release.
 - Testbench matrix used for package development:
-  - `orchestra/testbench:^9` for Laravel 11
-  - `orchestra/testbench:^10` for Laravel 12
   - `orchestra/testbench:^11` for Laravel 13
 
 ## Moneta Coverage
