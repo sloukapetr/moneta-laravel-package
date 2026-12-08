@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e5e040e131e83318c446d5d7af4e77e",
+    "content-hash": "10f5ee2e175e18a6a2e5e4970813005b",
     "packages": [
         {
             "name": "brick/math",
@@ -3072,11 +3072,17 @@
         },
         {
             "name": "sloukapetr/bank-core-laravel-package",
-            "version": "dev-main",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sloukapetr/bank-core-laravel-package.git",
+                "reference": "0aea84b92d88b3e97faa8b091e9fc9a2286184a0"
+            },
             "dist": {
-                "type": "path",
-                "url": "../bank-core-laravel-package",
-                "reference": "cac2952cbe2e2ffcf8e95c587d9ff764c40fa957"
+                "type": "zip",
+                "url": "https://api.github.com/repos/sloukapetr/bank-core-laravel-package/zipball/0aea84b92d88b3e97faa8b091e9fc9a2286184a0",
+                "reference": "0aea84b92d88b3e97faa8b091e9fc9a2286184a0",
+                "shasum": ""
             },
             "require": {
                 "illuminate/cache": "^13.0",
@@ -3090,16 +3096,13 @@
             },
             "type": "library",
             "extra": {
-                "branch-alias": {
-                    "dev-main": "1.0.x-dev"
-                },
                 "laravel": {
-                    "providers": [
-                        "SloukaPetr\\Bank\\BankServiceProvider"
-                    ],
                     "aliases": {
                         "Bank": "SloukaPetr\\Bank\\Facades\\Bank"
-                    }
+                    },
+                    "providers": [
+                        "SloukaPetr\\Bank\\BankServiceProvider"
+                    ]
                 }
             },
             "autoload": {
@@ -3107,27 +3110,15 @@
                     "SloukaPetr\\Bank\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "SloukaPetr\\Bank\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "vendor/bin/phpunit"
-                ],
-                "lint": [
-                    "vendor/bin/pint"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
             "description": "Shared banking core for Laravel: DTOs, contracts, normalization and deduplication of bank transactions.",
             "homepage": "https://github.com/sloukapetr/bank-core-laravel-package",
             "keywords": [
-                "bank",
-                "banking",
+                "Bank",
+                "Banking",
                 "camt053",
                 "fio",
                 "gpc",
@@ -3140,10 +3131,7 @@
                 "issues": "https://github.com/sloukapetr/bank-core-laravel-package/issues",
                 "source": "https://github.com/sloukapetr/bank-core-laravel-package"
             },
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "time": "2026-12-07T11:09:47+00:00"
         },
         {
             "name": "symfony/clock",
@@ -9242,9 +9230,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "sloukapetr/bank-core-laravel-package": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

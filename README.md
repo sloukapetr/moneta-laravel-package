@@ -259,7 +259,7 @@ Amounts are integer haléře. `150050` is sent as the JSON number `1500.50`. The
 
 The package registers a `moneta` driver on `SloukaPetr\Bank\Facades\Bank`. It implements transactions, balances, accounts, payments and payment status. Official statements stay on `Moneta::statements()` because Moneta selects them by month and statement id.
 
-Requires PHP 8.3+, Laravel 13 and `sloukapetr/bank-core-laravel-package`. The constraint is `dev-main` until 1.0.0 is published; then it can move to `^1.0`.
+Requires PHP 8.3+, Laravel 13 and `sloukapetr/bank-core-laravel-package` `^1.0`.
 
 ```php
 use SloukaPetr\Bank\Data\AccountRef;
