@@ -21,6 +21,6 @@ Stavy: `todo` · `doing` · `done` · `blocked`
 | 011 | Vydání 1.4.0 | done |
 | 012 | Ovladač `moneta` pro `bank-core-laravel-package` (pohyby, zůstatky, účty), přechod na Laravel 13 | done |
 | 013 | Platby přes `bank-core-laravel-package` (dávky k podpisu a jejich stav) | done |
-| 014 | Vydání 2.0.0 | todo (poznámky v CHANGELOG, tag a commit dělá Petr) |
+| 014 | Vydání 2.0.0 | done |
 
-Pořadí: 001 → … → 006 → 007 (1.3.0) → 008 → 009 → 010 → 011 (1.4.0) → 012 → 013 → 014 (2.0.0). Aplikace it-elektro (úkol 008) staví na 1.4.0. 012 a 013 jsou hotové a závislost na `bank-core-laravel-package` je `^1.0`. Tag 2.0.0 dělá Petr. Rozhodnutí 22. 11. 2026: balíček umí vše, co API dovolí; oprávnění řeší aplikace. Pozor: tag `1.2.0` ukazuje na kód 1.1.0, platná 1.2.x je `1.2.2`.
+Pořadí: 001 → … → 006 → 007 (1.3.0) → 008 → 009 → 010 → 011 (1.4.0) → 012 → 013 → 014 (2.0.0). Aplikace it-elektro (úkol 008) staví na 1.4.0. 012, 013 a 014 jsou hotové. Závislost na `bank-core-laravel-package` je `^1.0`. Vydaná verze je `2.0.0`. Rozhodnutí 22. 11. 2026: balíček umí vše, co API dovolí; oprávnění řeší aplikace. Pozor: tag `1.2.0` ukazuje na kód 1.1.0, platná 1.2.x je `1.2.2`.

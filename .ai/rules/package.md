@@ -1,6 +1,6 @@
 # Pravidla pro vývoj balíčku moneta-laravel-package
 
-Balíček: `sloukapetr/moneta-laravel-package`, namespace `SloukaPetr\Moneta`. Univerzální Laravel balíček pro firemní Moneta API (VIP API MONETA Money Bank): čtení vlastních účtů, zůstatků, transakcí a výpisů a příprava plateb k podpisu. Podpora PHP `^8.3`, Laravel 13. Vydané verze: `1.0.0` až `1.4.0`. Připravuje se `2.0.0` (ovladač `moneta` pro `bank-core-laravel-package`); tag dělá Petr. Balíček umí vše, co API dovolí; oprávnění (kdo smí platit) řeší aplikace.
+Balíček: `sloukapetr/moneta-laravel-package`, namespace `SloukaPetr\Moneta`. Univerzální Laravel balíček pro firemní Moneta API (VIP API MONETA Money Bank): čtení vlastních účtů, zůstatků, transakcí a výpisů a příprava plateb k podpisu. Podpora PHP `^8.3`, Laravel 13. Vydané verze: `1.0.0` až `1.4.0` a `2.0.0` (ovladač `moneta` pro `bank-core-laravel-package`). Balíček umí vše, co API dovolí; oprávnění (kdo smí platit) řeší aplikace.
 
 Dokumentace: OpenAPI specifikace v `.ai/specs/moneta/*.json` (stažené z https://apiportal.moneta.cz). Jiný zdroj pravdy o API není. Co ve specifikaci není, nevymýšlej a napiš jako otázku.
 

@@ -1,7 +1,5 @@
 # Release Notes: 2.0.0
 
-Not tagged yet. Petr tags and pushes this release.
-
 ## Summary
 
 Major release because PHP 8.2 and Laravel 11 and 12 are no longer supported. The Moneta client API is unchanged. The package now registers the `moneta` driver for `bank-core-laravel-package`.

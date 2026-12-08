@@ -6,6 +6,8 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-08
+
 ### Added
 
 - `moneta` driver for `sloukapetr/bank-core-laravel-package`. `Bank::source('moneta')`, `balances()`, `accounts()`, `payments()` and `paymentStatus()` read movements, balances and accounts, and prepare a batch for signature in Internet Banking. Capabilities: Transactions, Balances, Accounts, Payments, PaymentStatus.
@@ -13,8 +15,6 @@ The format is based on Keep a Changelog.
 - `RateLimitException::$retryAfterSeconds` from the `Retry-After` header, when the bank sends one.
 
 ### Upgrade Notes
-
-Prepared for 2.0.0. The version tag is not part of this change.
 
 - PHP 8.2 and Laravel 11 and 12 are no longer supported. The package requires PHP ^8.3 and Laravel 13 (`illuminate/*` ^13, `orchestra/testbench` ^11).
 - New dependency: `sloukapetr/bank-core-laravel-package` `^1.0`. The `moneta` driver is registered from `MonetaServiceProvider`.
