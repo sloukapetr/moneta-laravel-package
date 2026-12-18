@@ -40,3 +40,10 @@ Aplikace dostane z balíčku všechno, co potřebuje k uložení a spárování 
 
 ## Po dokončení
 - Stav do `.ai/tasks/README.md`.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Aplikace dostane z balíčku všechno, co potřebuje k uložení a spárování platby: částku v haléřích, směr, stav, storno, symboly, zprávu, protiúčet, typ platby a původní data.
+- **Odchylky:** nesoulad — stav v README je done, commit `^002:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

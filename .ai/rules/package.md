@@ -55,3 +55,8 @@ Dokumentace: OpenAPI specifikace v `.ai/specs/moneta/*.json` (stažené z https:
 - Postup v `RELEASE_CHECKLIST.md`, release notes do `RELEASE_NOTES_vX.Y.Z.md`.
 - `composer validate --strict` musí projít.
 - Necommituj a netaguj. To dělá Petr.
+
+## Zpráva pro Clauda
+- Po dokončení úkolu, nebo když se zastavíš, připiš na konec jeho souboru `.ai/tasks/NNN-*.md` sekci `## Zpráva pro Clauda` a dej ji do commitu úkolu (při zastavení do commitu `NNN: zastaveno – zpráva pro Clauda`, jen soubor zadání, a push).
+- Obsah v bodech, krátce: **stav** (hotovo / zastaveno), **co je hotové**, **odchylky** od zadání nebo návrhu a proč, **otázky pro Petra**, **nové chyby** (`BNNN`), **commit** (hash).
+- Claude zprávu čte sám při kontrole bloku. Petr nic nepřeposílá.

@@ -38,3 +38,10 @@ Jedna aplikace může mít víc připojení (víc tokenů / účetních jednotek
 
 ## Po dokončení
 - Stav do `.ai/tasks/README.md`.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Jedna aplikace může mít víc připojení (víc tokenů / účetních jednotek). Sandbox funguje bez ručního volání withClientCredentials(). Chyba dvoufázového ověření má vlastní výjimku.
+- **Odchylky:** nesoulad — stav v README je done, commit `^003:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

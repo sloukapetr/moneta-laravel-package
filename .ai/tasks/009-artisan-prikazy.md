@@ -29,3 +29,10 @@ Při nasazení a ladění rychle ověřit, že připojení k Monetě funguje, be
 
 ## Po dokončení
 - Stav do `.ai/tasks/README.md`.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Při nasazení a ladění rychle ověřit, že připojení k Monetě funguje, bez psaní kódu v aplikaci.
+- **Odchylky:** nesoulad — stav v README je done, commit `^009:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

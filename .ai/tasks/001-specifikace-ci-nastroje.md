@@ -33,3 +33,10 @@ Repo má specifikace API na jednom místě, CI pro PHP 8.2–8.5 a stejné nást
 
 ## Po dokončení
 - Stav do `.ai/tasks/README.md`.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Repo má specifikace API na jednom místě, CI pro PHP 8.2–8.5 a stejné nástroje a soubory pro vydání jako comgate-laravel-package.
+- **Odchylky:** nesoulad — stav v README je done, commit `^001:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

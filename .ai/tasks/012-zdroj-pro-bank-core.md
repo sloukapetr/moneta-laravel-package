@@ -56,3 +56,10 @@ Moneta se zapojí do společného bankovního jádra jako ovladač `moneta`. Apl
 
 ## Po dokončení
 Stav v `.ai/tasks/README.md`, shrnutí, necommitovat.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Moneta se zapojí do společného bankovního jádra jako ovladač moneta. Aplikace pak s Monetou pracuje stejně jako s ostatními bankami (Bank::source('moneta'), Bank::balances('moneta'), Bank::accounts('moneta')). Funguje s profilem z configu i s tokenem předaným v credentials. Platby přes jádro přidá úkol 013. Stávající A…
+- **Odchylky:** nesoulad — stav v README je done, commit `^012:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

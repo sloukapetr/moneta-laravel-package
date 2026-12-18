@@ -33,3 +33,10 @@ Opravit nálezy z kontroly kódu 1.2.2, aby na balíčku mohla stavět aplikace 
 
 ## Po dokončení
 - Stav do `.ai/tasks/README.md`.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Opravit nálezy z kontroly kódu 1.2.2, aby na balíčku mohla stavět aplikace (úkol 008 v it-elektro).
+- **Odchylky:** nesoulad — stav v README je done, commit `^008:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

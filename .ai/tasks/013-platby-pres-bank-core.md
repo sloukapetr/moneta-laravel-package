@@ -29,3 +29,10 @@ Aplikace připraví platby do Monety stejně jako do jiných bank: `Bank::paymen
 
 ## Po dokončení
 Stav v `.ai/tasks/README.md`, shrnutí, necommitovat.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Aplikace připraví platby do Monety stejně jako do jiných bank: Bank::payments('moneta')->submit($batch) a Bank::paymentStatus('moneta')->paymentStatus($ref, $submission). Platby se vždy podepisují v Internet Bance.
+- **Odchylky:** nesoulad — stav v README je done, commit `^013:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

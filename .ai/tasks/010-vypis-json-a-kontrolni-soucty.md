@@ -29,3 +29,10 @@ Aplikace může jednou za měsíc porovnat stažené pohyby s oficiálním výpi
 
 ## Po dokončení
 - Stav do `.ai/tasks/README.md`.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Aplikace může jednou za měsíc porovnat stažené pohyby s oficiálním výpisem banky (počáteční a konečný zůstatek, součty příjmů a výdajů) a odhalit, že synchronizace něco vynechala.
+- **Odchylky:** nesoulad — stav v README je done, commit `^010:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

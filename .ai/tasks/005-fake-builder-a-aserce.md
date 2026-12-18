@@ -33,3 +33,10 @@ Aplikace testuje práci s Monetou bez znalosti URL a tvaru JSON odpovědí.
 
 ## Po dokončení
 - Stav do `.ai/tasks/README.md`.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Aplikace testuje práci s Monetou bez znalosti URL a tvaru JSON odpovědí.
+- **Odchylky:** nesoulad — stav v README je done, commit `^005:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen

@@ -58,3 +58,10 @@ Tagy **nemaž, nepřesouvej ani nevytvářej**. To udělá Petr. Když pracovní
 
 ## Po dokončení
 - Stav do `.ai/tasks/README.md`.
+
+## Zpráva pro Clauda
+_Doplněno zpětně 18. 12. 2026._
+- **Stav:** done
+- **Co je hotové:** Aplikace připraví platby (např. dodavatelům) jako dávku, kterou Petr podepíše v Internet Bance, a sleduje její stav. Balíček nic neodesílá bez podpisu (API to ani neumí). Vyjde jako 1.3.0.
+- **Odchylky:** nesoulad — stav v README je done, commit `^007:` v gitu není (doplněno zpětně)
+- **Commit:** nenalezen
